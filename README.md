@@ -68,7 +68,7 @@ All ten analytical stages were executed sequentially and documented in full insi
 
 ## Data Cleaning
 
-Data cleaning followed a non-destructive, audit-first principle implemented in [04_cleaning_transformation.sql](script/04_cleaning_transformation.sql) and enforced via `CHECK` constraints in [01_schema.sql](script/01_schema.sql). Because the source lacked a native `session_id`, all `12,330` records and `1,908` conversions were preserved while anomalies were explicitly flagged for transparent sensitivity testing.
+Data cleaning followed a non-destructive, audit-first principle implemented in [04_cleaning_transformation.sql](scripts/04_cleaning_transformation.sql) and enforced via `CHECK` constraints in [01_schema.sql](scripts/01_schema.sql). Because the source lacked a native `session_id`, all `12,330` records and `1,908` conversions were preserved while anomalies were explicitly flagged for transparent sensitivity testing.
 
 | Rule ID | Condition / Target | SQL Intervention | Affected Rows |
 |---|---|---|---:|
@@ -85,7 +85,7 @@ Data cleaning followed a non-destructive, audit-first principle implemented in [
 
 ## Data Transformation & Preparation
 
-Feature engineering in [04_cleaning_transformation.sql](script/04_cleaning_transformation.sql) and [07_views.sql](script/07_views.sql) enriched the cleaned `1:1` session grain from `27` to `38` columns and materialized six production analytical views.
+Feature engineering in [04_cleaning_transformation.sql](scripts/04_cleaning_transformation.sql) and [07_views.sql](scripts/07_views.sql) enriched the cleaned `1:1` session grain from `27` to `38` columns and materialized six production analytical views.
 
 | Derived Variable | Type | Formula / Business Logic | Analytical Purpose |
 |---|---|---|---|
@@ -150,7 +150,7 @@ FROM analytics.transformed_online_shoppers;
 
 ## SQL Queries
 
-Analytical queries are modularized across seven SQL scripts in [script/](script/) covering schema creation, CSV loading, quality auditing, cleaning/transformation, EDA, deep-dive business questions, and production views.
+Analytical queries are modularized across seven SQL scripts in [scripts/](scripts/) covering schema creation, CSV loading, quality auditing, cleaning/transformation, EDA, deep-dive business questions, and production views.
 
 ```sql
 -- Conversion Probability Surface: PageValue Tier x Friction Tier (06_analysis.sql)
@@ -354,7 +354,7 @@ Follow these steps to reproduce the PostgreSQL data pipeline, verify analytical 
    ```
 3. **Run the end-to-end PostgreSQL SQL pipeline (`schema` -> `load` -> `quality` -> `clean/transform` -> `EDA/analysis` -> `views`):**
    ```bash
-   node script/run_sql_pipeline.mjs
+   node scripts/run_sql_pipeline.mjs
    ```
    This populates the embedded `dashboard/sql/pgdata` PostgreSQL database, verifies reconciliation counts in `analytics.pipeline_audit_log`, and regenerates `dataset/online_shoppers_cleaned.csv` and `dataset/online_shoppers_transformed.csv`.
 4. **Launch the interactive Next.js analytics dashboard:**
@@ -371,7 +371,7 @@ Contributions to extend the statistical modeling, refine SQL queries, or enhance
 1. Fork the repository.
 2. Create a feature branch for your change (`git checkout -b feature/your-feature`).
 3. Make your changes and preserve data reconciliation integrity.
-4. Validate SQL pipeline execution (`node script/run_sql_pipeline.mjs`) and dashboard rendering (`npm run build` inside `dashboard/sql`).
+4. Validate SQL pipeline execution (`node scripts/run_sql_pipeline.mjs`) and dashboard rendering (`npm run build` inside `dashboard/sql`).
 5. Commit and push the branch to your fork.
 6. Open a pull request with a clear explanation of the analytical or visual improvement.
 
